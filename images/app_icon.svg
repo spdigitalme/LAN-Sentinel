@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="512" height="512" xmlns:c2pa="http://c2pa.org/manifest">
+  <title>LAN Sentinel</title>
+  <defs>
+    <!-- Material 3 teal: primary #006A6A family -->
+    <linearGradient id="plate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0E8686"/>
+      <stop offset="0.55" stop-color="#006A6A"/>
+      <stop offset="1" stop-color="#003B3B"/>
+    </linearGradient>
+    <radialGradient id="sweep" cx="128" cy="128" r="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A8EEED" stop-opacity="0.60"/>
+      <stop offset="1" stop-color="#A8EEED" stop-opacity="0.06"/>
+    </radialGradient>
+    <linearGradient id="pulse" x1="40" y1="0" x2="216" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#CFF8F7"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Plate (M3 large shape, ~25% corner radius) -->
+  <rect x="16" y="16" width="224" height="224" rx="56" fill="url(#plate)"/>
+  <rect x="17.5" y="17.5" width="221" height="221" rx="54.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="3"/>
+
+  <!-- Radar rings and axes (on-primary at low alpha) -->
+  <circle cx="128" cy="128" r="88" fill="none" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="2" stroke-dasharray="6 6"/>
+  <circle cx="128" cy="128" r="64" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2"/>
+  <circle cx="128" cy="128" r="40" fill="none" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="2" stroke-dasharray="3 3"/>
+  <line x1="128" y1="40" x2="128" y2="216" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="40" y1="128" x2="216" y2="128" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <!-- Sweep wedge -->
+  <path d="M 128 128 L 216 128 A 88 88 0 0 0 128 40 Z" fill="url(#sweep)"/>
+
+  <!-- Latency pulse: soft underlay stands in for a glow, then the line -->
+  <path d="M 40 128 L 88 128 L 102 96 L 118 168 L 134 104 L 148 144 L 158 128 L 216 128"
+        fill="none" stroke="#A8EEED" stroke-opacity="0.30" stroke-width="14"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 40 128 L 88 128 L 102 96 L 118 168 L 134 104 L 148 144 L 158 128 L 216 128"
+        fill="none" stroke="url(#pulse)" stroke-width="6"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Center node: the instrument itself -->
+  <circle cx="128" cy="128" r="16" fill="#A8EEED" fill-opacity="0.28"/>
+  <circle cx="128" cy="128" r="9" fill="#8FE3A0"/>
+  <circle cx="128" cy="128" r="4" fill="#FFFFFF"/>
+
+  <!-- Blips use the app's status colours: alive, offline, available -->
+  <circle cx="168" cy="76" r="11" fill="#8FE3A0" fill-opacity="0.28"/>
+  <circle cx="168" cy="76" r="5.5" fill="#8FE3A0"/>
+  <circle cx="86" cy="80" r="10" fill="#FFB95C" fill-opacity="0.28"/>
+  <circle cx="86" cy="80" r="5" fill="#FFB95C"/>
+  <circle cx="178" cy="154" r="9" fill="#4FD1CE" fill-opacity="0.28"/>
+  <circle cx="178" cy="154" r="4.5" fill="#4FD1CE"/>
+</svg>
