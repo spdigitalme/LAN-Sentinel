@@ -20,6 +20,7 @@
 12. [System Configuration (Settings)](#12-system-configuration-settings)
 13. [Exporting Reports (Excel, HTML, CSV)](#13-exporting-reports-excel-html-csv)
 14. [Keyboard Shortcuts](#14-keyboard-shortcuts)
+15. [About LAN Sentinel & License](#15-about-lan-sentinel--license)
 
 ---
 
@@ -29,9 +30,9 @@ Before running your first scan, here is a simple guide to each part of the **LAN
 
 | Component | Where It Is | What It Does (In Simple Words) |
 | :--- | :--- | :--- |
-| **Top Bar (Command Bar)** | Top of the window | Pick your network adapter, enter the IP range to scan, click **Scan network**, or open **Export**, **Settings**, **Alerts**, **About**, and **Help**. |
-| **Left Menu (Navigation Rail)** | Left side | Switch between status filters (**All**, **Online**, **Offline**, **Free IP**, **Assets**) and open tools like **Asset management**, **Ping/Jitter**, **History**, and **Watchdog**. |
-| **Subnet Bar & Search Box** | Just above the table | Shows how busy your network is (used vs. free IPs) and lets you type to instantly filter devices by IP, name, MAC, or vendor. |
+| **Top Bar (Command Bar)** | Top of the window | Pick your network adapter, enter the IP range to scan, click **Scan network**, or open **Export**, **Settings**, **Alerts**, and **About**. |
+| **Left Menu (Navigation Rail)** | Left side | Switch between status filters (**All**, **Online**, **Offline**, **Free IP**, **Assets**) and open tools like **Asset management**, **Vendor configuration**, **Latency and jitter**, **Scan diff**, **History**, and **Watchdog**. |
+| **Subnet Bar, Presets & Search** | Just above the table | Shows subnet utilization, quick filter chips (**Open Ports**, **Conflicts**), a **Presets** dropdown, and a real-time search box. |
 | **Main Area (Table / Heatmap)** | Center | Shows your devices either as a **Table** (rows with columns) or a **16×16 Heatmap** (colored squares for every IP from `.1` to `.254`). |
 | **Device Inspector** | Right side (opens on click) | Shows full details for the selected device (open ports, OS, MAC, vendor) plus one-click buttons like **Ping**, **Wake-on-LAN**, and **Tag as Asset**. |
 | **Bottom Status Strip** | Bottom of the window | Shows live progress while scanning and short messages (for example, when a scan finishes or an IP is copied). |
@@ -70,7 +71,14 @@ The Device Ledger gives you a structured, searchable, sortable table of every di
 | `★` | **Starred Asset** | Device is registered in **Asset Management**. |
 
 ### How to filter & search
-- Use the **Left Navigation Rail** chips (`All`, `Online`, `Offline`, `Free IP`, `Assets`) to filter by status.
+- Use the **Left Navigation Rail** chips (`All`, `Online`, `Offline`, `Free IP`, `Assets`) or the **Subnet Bar** quick chips (**Open Ports**, **Conflicts**) to filter by status.
+- Use the **Presets** dropdown in the Subnet Bar to apply one-click filters:
+  - `Presets: All` — Show all devices.
+  - `Unknown MAC / Vendor` — Alive/offline hosts missing a resolved MAC or vendor.
+  - `Open SSH / RDP` — Hosts with port `22` or `3389` open.
+  - `Web Interfaces` — Hosts with port `80`, `443`, `8080`, or `8443` open.
+  - `High Latency (>50ms)` — Online hosts with response time above `50 ms`.
+  - `Asset Conflicts` — Hosts with Asset Management IP/MAC mismatches.
 - Use the **Search bar** (`Ctrl+F`) above the table to filter instantly by IP, hostname, MAC address, vendor, or asset alias.
 
 ---
@@ -197,9 +205,9 @@ To trace the timeline of a specific IP address across all scans — useful for s
 Sentinel Watchdog monitors your subnet autonomously on a recurring schedule (even after you close the GUI window, if enabled) and alerts you immediately when an **unfamiliar MAC address** appears.
 
 ### How to use it
-1. Click **Sentinel watchdog** in the Left Rail (or via the system tray menu) to activate continuous monitoring.
-2. When an unfamiliar device joins the network, the **Alerts bell icon** in the top command bar lights up.
-3. Click the **Alerts bell icon** to open the floating Alerts popover, review timestamps/IPs/MACs, click an alert to jump straight to that device, or clear history.
+1. Click **Sentinel watchdog** in the Left Rail (or via the system tray menu) to activate continuous monitoring. Sentinel starts an initial sweep immediately (if no scan has run yet in the session) and automatically updates the main Device Ledger and Heatmap.
+2. When an unfamiliar device joins the network, the **Alerts bell icon** in the top command bar lights up and (when enabled) a **Windows desktop toast notification** is shown from the system tray.
+3. Click the **Alerts bell icon** to open the floating Alerts popover, review timestamps/IPs/MACs, trust a host, click an alert to jump straight to that device, or clear history.
 
 ---
 
@@ -214,9 +222,9 @@ To tune scan speed, timeout sensitivity, port scan ranges, Watchdog intervals, U
 1. Click the **Settings gear icon** in the top command bar.
 2. Adjust:
    - **Scanning**: Concurrency (`10–512`), Socket probe timeout (`50–3000 ms`), and **Port scan range** (comma-separated ports or `start-end` ranges).
-   - **Sentinel Watchdog**: Auto-start on launch and sweep interval (`10–300 s`).
-   - **Appearance**: Table row height (`Comfortable` / `Compact`) and animations.
-   - **Data Retention & Maintenance**: Log level (`DEBUG`, `INFO`, `WARNING`, `ERROR`), **Background worker** status & **Restart worker**, **Open log file**, and **Compact SQLite DB**.
+   - **Sentinel Watchdog**: Auto-start on launch, polling cycle interval (`10–300 s`), **Show desktop toast notifications for alerts**, and **Scheduled auto-scan** (`Off`, `15 min`, `30 min`, `1 hour`, or `6 hours` while the app is open).
+   - **Appearance**: Table row height (`Comfortable` / `Compact`) and UI motion transitions.
+   - **Data Retention & Maintenance**: Log level (`INFO` by default, or `DEBUG` / `WARNING` / `ERROR`; launch with `python main.py --debug` to force debug logging), **Background worker** status & **Restart worker**, **Open log file**, and **Compact SQLite DB**.
 
 ---
 
@@ -237,7 +245,7 @@ To share network audits, asset inventories, or free-IP lists with teammates or m
 
 | Shortcut | Action |
 | :--- | :--- |
-| `F1` | Open Help & User Guide |
+| `F1` | Open online User Guide in default browser |
 | `F5` or `Ctrl+R` | Start or Stop network scan |
 | `Ctrl+F` | Focus real-time device search bar |
 | `/` | Focus target IP range input |
@@ -248,3 +256,14 @@ To share network audits, asset inventories, or free-IP lists with teammates or m
 | `Ctrl+Shift+D` | Open Discovered Devices summary |
 | `Ctrl+C` / `Ctrl+Shift+C` | Copy selected device IP / MAC |
 | `Esc` | Stop active scan or close overlays |
+
+---
+
+## 15. About LAN Sentinel & License
+
+1. Click the **About** button in the top command bar to inspect:
+   - **4-Stage Discovery & Resolution Pipeline** (`SendARP`, `Asyncio TCP + ICMP Echo`, `NetBIOS/mDNS/rDNS Resolver`, `Port Scanner & IEEE OUI DB`).
+   - **Architecture & Privacy Guarantees** (zero-UAC separate background worker and 100% local SQLite storage with zero telemetry).
+   - **System Environment & Active Configuration** (live worker PID, log level, scan parameters, DB stats, and one-click **Copy Diagnostics Summary**, **Open Log Folder**, **Open System Configuration**, and **User Guide & Help** browser link).
+   - **Developer Profile & Field Releases** (links to `@spdigitalme`, GitHub Releases, and Issue Tracker).
+2. **License**: LAN Sentinel is distributed as **Proprietary Freeware** — free for personal and internal organizational use (not open-source). See [LICENSE](../LICENSE) for full terms.
